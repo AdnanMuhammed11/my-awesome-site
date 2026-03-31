@@ -1,0 +1,1012 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Gatta Adnan Taiye — Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Clash+Display:wght@400;500;600;700&family=Cabinet+Grotesk:wght@400;500;700;800&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet"/>
+<style>
+/* ── RESET & ROOT ── */
+:root {
+  --bg: #080b0f;
+  --surface: #0f1318;
+  --surface2: #161c24;
+  --border: #1e2630;
+  --accent: #00e5ff;
+  --accent2: #ff6b35;
+  --accent3: #a8ff3e;
+  --text: #e2e8f0;
+  --muted: #64748b;
+  --white: #f8fafc;
+}
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:'Cabinet Grotesk',sans-serif;
+  font-size:15px;
+  line-height:1.7;
+  overflow-x:hidden;
+}
+
+/* GRAIN */
+body::after{
+  content:'';
+  position:fixed;inset:0;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+  pointer-events:none;z-index:9999;
+}
+
+.wrapper{max-width:960px;margin:0 auto;padding:0 24px;}
+
+/* ── NAV ── */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:200;
+  padding:16px 0;
+  background:rgba(8,11,15,0.88);
+  backdrop-filter:blur(16px);
+  border-bottom:1px solid var(--border);
+}
+nav .wrapper{display:flex;justify-content:space-between;align-items:center;}
+.nav-logo{
+  font-family:'Cabinet Grotesk',sans-serif;font-weight:800;font-size:16px;
+  color:var(--accent);text-decoration:none;letter-spacing:0.02em;
+}
+.nav-links{display:flex;gap:24px;list-style:none;align-items:center;}
+.nav-links a{
+  color:var(--muted);text-decoration:none;font-size:12px;
+  letter-spacing:0.12em;text-transform:uppercase;transition:color .2s;
+}
+.nav-links a:hover{color:var(--accent);}
+
+/* Resume nav button */
+.nav-resume{
+  display:inline-flex;align-items:center;gap:6px;
+  padding:6px 14px;
+  background:transparent;
+  border:1px solid rgba(0,229,255,.35);
+  border-radius:3px;
+  color:var(--accent) !important;
+  font-size:11px !important;
+  letter-spacing:0.12em;text-transform:uppercase;
+  text-decoration:none;
+  transition:all .2s !important;
+}
+.nav-resume:hover{background:rgba(0,229,255,.08) !important;border-color:var(--accent) !important;}
+
+/* ── HAMBURGER ── */
+.hamburger{
+  display:none;
+  flex-direction:column;justify-content:center;align-items:center;
+  gap:5px;width:36px;height:36px;cursor:pointer;
+  background:none;border:none;padding:4px;
+}
+.hamburger span{
+  display:block;width:22px;height:2px;
+  background:var(--text);border-radius:2px;
+  transition:all .3s ease;
+  transform-origin:center;
+}
+.hamburger.open span:nth-child(1){transform:translateY(7px) rotate(45deg);}
+.hamburger.open span:nth-child(2){opacity:0;transform:scaleX(0);}
+.hamburger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg);}
+
+/* Mobile nav drawer */
+.mobile-nav{
+  display:none;
+  position:fixed;top:57px;left:0;right:0;z-index:199;
+  background:rgba(8,11,15,0.97);
+  backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--border);
+  padding:0;
+  max-height:0;
+  overflow:hidden;
+  transition:max-height .35s ease, padding .35s ease;
+}
+.mobile-nav.open{max-height:400px;padding:16px 0 20px;}
+.mobile-nav ul{
+  list-style:none;
+  display:flex;flex-direction:column;gap:0;
+}
+.mobile-nav ul li a{
+  display:block;
+  padding:13px 24px;
+  color:var(--muted);
+  text-decoration:none;
+  font-size:13px;
+  letter-spacing:0.12em;
+  text-transform:uppercase;
+  border-bottom:1px solid rgba(30,38,48,.5);
+  transition:color .2s,background .2s;
+}
+.mobile-nav ul li a:hover{color:var(--accent);background:rgba(0,229,255,.04);}
+.mobile-nav ul li:last-child a{border-bottom:none;}
+.mobile-nav .mob-resume{
+  color:var(--accent) !important;
+  display:flex;align-items:center;gap:8px;
+}
+.mobile-nav .mob-resume::after{content:'↓';font-size:14px;}
+
+@media(max-width:700px){
+  .nav-links{display:none;}
+  .hamburger{display:flex;}
+  .mobile-nav{display:block;}
+}
+
+/* ── HERO ── */
+#hero{
+  min-height:100vh;
+  display:flex;align-items:center;
+  padding:120px 0 80px;
+  position:relative;overflow:hidden;
+}
+.hero-glow{
+  position:absolute;top:-200px;right:-300px;
+  width:700px;height:700px;
+  background:radial-gradient(circle,rgba(0,229,255,.07) 0%,transparent 65%);
+  pointer-events:none;
+}
+.hero-glow2{
+  position:absolute;bottom:-200px;left:-200px;
+  width:500px;height:500px;
+  background:radial-gradient(circle,rgba(168,255,62,.05) 0%,transparent 65%);
+  pointer-events:none;
+}
+.hero-badge{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:6px 14px;
+  background:rgba(0,229,255,.08);
+  border:1px solid rgba(0,229,255,.2);
+  border-radius:100px;
+  font-size:11px;letter-spacing:0.15em;text-transform:uppercase;
+  color:var(--accent);margin-bottom:28px;
+  opacity:0;animation:fadeUp .6s .1s ease forwards;
+}
+.badge-dot{
+  width:7px;height:7px;border-radius:50%;
+  background:var(--accent);
+  animation:pulse 2s infinite;
+}
+@keyframes pulse{0%,100%{opacity:1;}50%{opacity:.3;}}
+
+.hero-name{
+  font-family:'Cabinet Grotesk',sans-serif;
+  font-weight:800;
+  font-size:clamp(44px,7vw,78px);
+  line-height:1.05;letter-spacing:-0.02em;
+  margin-bottom:10px;
+  opacity:0;animation:fadeUp .7s .2s ease forwards;
+}
+.hero-name .line2{color:var(--accent);}
+
+.hero-title{
+  font-size:15px;color:var(--muted);
+  letter-spacing:.05em;margin-bottom:28px;
+  opacity:0;animation:fadeUp .7s .3s ease forwards;
+}
+
+.hero-tags{
+  display:flex;flex-wrap:wrap;gap:8px;margin-bottom:36px;
+  opacity:0;animation:fadeUp .7s .35s ease forwards;
+}
+.htag{
+  padding:5px 14px;border-radius:100px;
+  font-size:12px;border:1px solid var(--border);color:#94a3b8;
+  transition:all .2s;
+}
+.htag:hover{border-color:var(--accent2);color:var(--accent2);}
+.htag.creative{border-color:rgba(255,107,53,.3);color:var(--accent2);}
+.htag.pm{border-color:rgba(0,229,255,.3);color:var(--accent);}
+
+.hero-summary{
+  max-width:500px;color:#94a3b8;font-size:14px;line-height:1.85;
+  margin-bottom:40px;
+  opacity:0;animation:fadeUp .7s .4s ease forwards;
+}
+
+.hero-contacts{
+  display:flex;flex-wrap:wrap;gap:10px;
+  opacity:0;animation:fadeUp .7s .5s ease forwards;
+}
+.cpill{
+  display:flex;align-items:center;gap:8px;
+  padding:9px 18px;
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:100px;color:var(--text);font-size:12.5px;text-decoration:none;
+  transition:all .2s;
+}
+.cpill:hover{border-color:var(--accent);color:var(--accent);background:rgba(0,229,255,.05);}
+.cpill svg{width:13px;height:13px;flex-shrink:0;}
+
+/* Hero resume button */
+.hero-resume-btn{
+  display:inline-flex;align-items:center;gap:10px;
+  padding:12px 28px;
+  background:transparent;
+  border:1px solid rgba(0,229,255,.4);
+  border-radius:3px;
+  color:var(--accent);
+  font-family:'Cabinet Grotesk',sans-serif;
+  font-weight:700;font-size:13px;
+  letter-spacing:.08em;text-transform:uppercase;
+  text-decoration:none;
+  transition:all .25s;
+  opacity:0;animation:fadeUp .7s .6s ease forwards;
+  margin-top:24px;
+}
+.hero-resume-btn:hover{
+  background:rgba(0,229,255,.08);
+  border-color:var(--accent);
+  transform:translateY(-2px);
+  box-shadow:0 8px 24px rgba(0,229,255,.12);
+}
+.hero-resume-btn svg{width:15px;height:15px;flex-shrink:0;}
+
+/* ── SECTIONS ── */
+section{padding:88px 0;border-top:1px solid var(--border);}
+.sec-head{
+  display:flex;align-items:center;gap:16px;margin-bottom:52px;
+}
+.sec-num{font-size:11px;color:var(--accent);letter-spacing:.15em;font-weight:500;}
+.sec-title{
+  font-family:'Cabinet Grotesk',sans-serif;
+  font-weight:700;font-size:22px;letter-spacing:.01em;
+}
+.sec-line{flex:1;height:1px;background:var(--border);}
+
+/* ── ABOUT ── */
+.about-grid{
+  display:grid;grid-template-columns:1fr 1fr;gap:2px;
+}
+.about-card{
+  background:var(--surface);padding:32px 28px;border:1px solid var(--border);
+  transition:background .2s;
+}
+.about-card:hover{background:var(--surface2);}
+.about-card-icon{font-size:28px;margin-bottom:14px;}
+.about-card-label{
+  font-size:11px;letter-spacing:.15em;text-transform:uppercase;
+  color:var(--accent);margin-bottom:8px;
+}
+.about-card-title{
+  font-family:'Cabinet Grotesk',sans-serif;
+  font-weight:700;font-size:17px;margin-bottom:10px;
+}
+.about-card p{font-size:13.5px;color:#94a3b8;line-height:1.8;}
+@media(max-width:600px){.about-grid{grid-template-columns:1fr;}}
+
+/* ── SKILLS ── */
+.skills-container{display:flex;flex-direction:column;gap:32px;}
+.skill-group-label{
+  font-size:11px;letter-spacing:.15em;text-transform:uppercase;
+  color:var(--muted);margin-bottom:14px;
+}
+.skill-chips{display:flex;flex-wrap:wrap;gap:8px;}
+.chip{
+  padding:8px 16px;
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:4px;
+  font-size:13px;color:#cbd5e1;
+  transition:all .2s;cursor:default;
+}
+.chip:hover{color:var(--white);border-color:#2e3b4e;}
+.chip.pm:hover{color:var(--accent);border-color:rgba(0,229,255,.35);}
+.chip.design:hover{color:var(--accent2);border-color:rgba(255,107,53,.35);}
+.chip.community:hover{color:var(--accent3);border-color:rgba(168,255,62,.35);}
+
+/* ── EXPERIENCE ── */
+.exp-item{
+  display:grid;grid-template-columns:150px 1fr;gap:32px;
+  padding:36px 0;border-bottom:1px solid var(--border);
+}
+.exp-item:last-child{border-bottom:none;}
+.exp-period{font-size:11px;letter-spacing:.1em;color:var(--muted);text-transform:uppercase;padding-top:4px;}
+.exp-badge{
+  margin-top:8px;display:inline-block;
+  font-size:10px;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--accent);border:1px solid rgba(0,229,255,.25);
+  padding:3px 8px;border-radius:3px;
+}
+.exp-role{
+  font-family:'Cabinet Grotesk',sans-serif;
+  font-weight:700;font-size:19px;margin-bottom:6px;
+}
+.exp-org{font-size:12px;color:var(--muted);margin-bottom:18px;}
+.exp-list{list-style:none;display:flex;flex-direction:column;gap:10px;}
+.exp-list li{
+  display:flex;gap:12px;color:#94a3b8;font-size:13.5px;line-height:1.7;
+}
+.exp-list li::before{content:'→';color:var(--accent);flex-shrink:0;}
+@media(max-width:600px){.exp-item{grid-template-columns:1fr;gap:8px;}}
+
+/* ── PROJECTS ── */
+.projects-grid{
+  display:grid;grid-template-columns:1fr 1fr;gap:16px;
+}
+@media(max-width:600px){.projects-grid{grid-template-columns:1fr;}}
+.proj-card{
+  background:var(--surface);border:1px solid var(--border);
+  padding:30px;border-radius:2px;
+  transition:transform .25s,border-color .25s;
+  position:relative;overflow:hidden;
+}
+.proj-card::before{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(135deg,rgba(0,229,255,.03),transparent 60%);
+  opacity:0;transition:opacity .3s;
+}
+.proj-card:hover{transform:translateY(-4px);border-color:#2a3a4e;}
+.proj-card:hover::before{opacity:1;}
+.proj-tag{
+  font-size:10px;letter-spacing:.15em;text-transform:uppercase;
+  color:var(--accent);margin-bottom:12px;display:block;
+}
+.proj-tag.design{color:var(--accent2);}
+.proj-title{
+  font-family:'Cabinet Grotesk',sans-serif;
+  font-weight:700;font-size:16px;margin-bottom:10px;line-height:1.3;
+}
+.proj-desc{color:#7a8ea8;font-size:13px;line-height:1.8;}
+.proj-stat{
+  margin-top:18px;
+  font-family:'Cabinet Grotesk',sans-serif;
+  font-size:30px;font-weight:800;color:var(--accent);
+  display:flex;align-items:flex-end;gap:8px;line-height:1;
+}
+.proj-stat small{font-family:'Cabinet Grotesk',sans-serif;font-size:11px;color:var(--muted);font-weight:400;line-height:1.4;margin-bottom:2px;}
+.proj-stat.design{color:var(--accent2);}
+
+/* ── DESIGN WORK ── */
+.design-intro{
+  color:#94a3b8;font-size:14px;line-height:1.8;
+  margin-bottom:40px;max-width:560px;
+}
+.design-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:12px;
+}
+@media(max-width:600px){.design-grid{grid-template-columns:1fr 1fr;}}
+.dcard{
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:4px;overflow:hidden;
+  transition:transform .25s,border-color .25s;
+  position:relative;
+}
+.dcard:hover{transform:translateY(-3px);border-color:#2a3a4e;}
+.dcard-thumb{
+  width:100%;aspect-ratio:4/3;
+  display:flex;align-items:center;justify-content:center;
+  font-size:40px;
+  overflow:hidden;position:relative;
+}
+.dcard-thumb svg{
+  width:100%;height:100%;
+  transition:transform .3s;
+}
+.dcard:hover .dcard-thumb svg{transform:scale(1.04);}
+
+/* Image placeholder style for when real images are added */
+.dcard-thumb img{
+  width:100%;height:100%;object-fit:cover;
+  transition:transform .3s;
+}
+.dcard:hover .dcard-thumb img{transform:scale(1.04);}
+
+/* Upload hint overlay */
+.img-hint{
+  position:absolute;inset:0;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:8px;
+  background:rgba(8,11,15,.85);
+  opacity:0;
+  transition:opacity .25s;
+  pointer-events:none;
+}
+.dcard:hover .img-hint{opacity:1;}
+.img-hint-text{
+  font-size:10px;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--accent);text-align:center;padding:0 12px;
+}
+
+.dcard-body{padding:14px 16px;}
+.dcard-category{
+  font-size:10px;letter-spacing:.15em;text-transform:uppercase;
+  color:var(--accent2);margin-bottom:4px;
+}
+.dcard-name{
+  font-family:'Cabinet Grotesk',sans-serif;
+  font-weight:700;font-size:13px;color:var(--text);
+}
+.dcard-sub{font-size:11.5px;color:var(--muted);margin-top:2px;}
+.dcard.wide{grid-column:span 2;}
+@media(max-width:600px){.dcard.wide{grid-column:span 1;}}
+
+/* Design section note */
+.design-img-note{
+  margin-top:24px;
+  padding:16px 20px;
+  background:rgba(0,229,255,.04);
+  border:1px solid rgba(0,229,255,.15);
+  border-radius:4px;
+  font-size:12.5px;color:#64748b;
+  line-height:1.7;
+}
+.design-img-note strong{color:var(--accent);}
+
+/* ── TOOLS ── */
+.tools-wrap{display:flex;flex-wrap:wrap;gap:10px;}
+.tool{
+  display:flex;align-items:center;gap:8px;
+  padding:9px 18px;
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:3px;font-size:13px;color:#94a3b8;
+  transition:all .2s;cursor:default;
+}
+.tool:hover{border-color:#2a3a4e;color:var(--white);}
+.tool-dot{
+  width:6px;height:6px;border-radius:50%;
+  background:var(--accent);flex-shrink:0;
+}
+
+/* ── FOOTER ── */
+footer{
+  padding:72px 0 48px;
+  border-top:1px solid var(--border);
+  text-align:center;
+}
+.footer-headline{
+  font-family:'Cabinet Grotesk',sans-serif;
+  font-weight:800;
+  font-size:clamp(28px,5vw,50px);
+  line-height:1.15;margin-bottom:28px;
+}
+.footer-headline .hi{color:var(--accent);}
+.cta-row{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-bottom:40px;}
+.btn-primary{
+  display:inline-block;padding:13px 32px;
+  background:var(--accent);color:#000;
+  font-family:'Cabinet Grotesk',sans-serif;font-weight:700;
+  font-size:13px;letter-spacing:.08em;text-transform:uppercase;
+  text-decoration:none;border-radius:3px;
+  transition:transform .2s,background .2s;
+}
+.btn-primary:hover{background:#33ecff;transform:translateY(-2px);}
+.btn-outline{
+  display:inline-block;padding:13px 32px;
+  background:transparent;
+  border:1px solid var(--border);
+  color:var(--text);
+  font-family:'Cabinet Grotesk',sans-serif;font-weight:600;
+  font-size:13px;letter-spacing:.08em;text-transform:uppercase;
+  text-decoration:none;border-radius:3px;
+  transition:all .2s;
+}
+.btn-outline:hover{border-color:#2a3a4e;background:var(--surface);}
+
+/* Resume download button */
+.btn-resume{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:13px 32px;
+  background:transparent;
+  border:1px solid rgba(168,255,62,.3);
+  color:var(--accent3);
+  font-family:'Cabinet Grotesk',sans-serif;font-weight:600;
+  font-size:13px;letter-spacing:.08em;text-transform:uppercase;
+  text-decoration:none;border-radius:3px;
+  transition:all .2s;
+}
+.btn-resume:hover{border-color:var(--accent3);background:rgba(168,255,62,.06);transform:translateY(-2px);}
+.btn-resume svg{width:14px;height:14px;}
+
+.footer-note{font-size:12px;color:var(--muted);}
+
+/* ── ANIMATIONS ── */
+@keyframes fadeUp{
+  from{opacity:0;transform:translateY(18px);}
+  to{opacity:1;transform:translateY(0);}
+}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .6s ease,transform .6s ease;}
+.reveal.in{opacity:1;transform:none;}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="wrapper">
+    <a class="nav-logo" href="#">GAT ✦</a>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#design">Design</a></li>
+      <li><a href="#contact">Contact</a></li>
+      <li><a class="nav-resume" href="resume.pdf" download>↓ Resume</a></li>
+    </ul>
+    <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- MOBILE NAV DRAWER -->
+<div class="mobile-nav" id="mobileNav">
+  <ul>
+    <li><a href="#about" class="mob-link">About</a></li>
+    <li><a href="#skills" class="mob-link">Skills</a></li>
+    <li><a href="#experience" class="mob-link">Experience</a></li>
+    <li><a href="#projects" class="mob-link">Projects</a></li>
+    <li><a href="#design" class="mob-link">Design Work</a></li>
+    <li><a href="#contact" class="mob-link">Contact</a></li>
+    <li><a href="resume.pdf" download class="mob-link mob-resume">Download Resume</a></li>
+  </ul>
+</div>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-glow"></div>
+  <div class="hero-glow2"></div>
+  <div class="wrapper">
+    <div class="hero-badge"><span class="badge-dot"></span> Open to new opportunities</div>
+    <h1 class="hero-name">
+      Gatta Adnan<br/>
+      <span class="line2">Taiye</span>
+    </h1>
+    <p class="hero-title">Process Manager · Creative Designer · Community Builder</p>
+    <div class="hero-tags">
+      <span class="htag pm">Project Management</span>
+      <span class="htag pm">Workflow Optimization</span>
+      <span class="htag creative">Graphic Design</span>
+      <span class="htag creative">UI/UX Design</span>
+      <span class="htag">Community Management</span>
+      <span class="htag">Customer Support</span>
+    </div>
+    <p class="hero-summary">
+      A multidisciplinary professional based in Lagos, Nigeria — bridging the gap between organized systems and compelling visuals. I streamline operations for teams and bring ideas to life through design.
+    </p>
+    <div class="hero-contacts">
+      <a class="cpill" href="mailto:adnantaiye@gmail.com">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+        adnantaiye@gmail.com
+      </a>
+      <a class="cpill" href="tel:08115553583">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 13a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 2.18h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 9.91a16 16 0 0 0 6.18 6.18l.95-.95a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 17z"/></svg>
+        08115553583
+      </a>
+      <a class="cpill" href="https://wa.me/2349057359229" target="_blank">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m22 16.92-3-3a2 2 0 0 0-2.24-.37l-3.71 1.85A14.98 14.98 0 0 1 6.6 8.95l1.85-3.71A2 2 0 0 0 8.08 3L5.08.5A2 2 0 0 0 2.5.72C1 2.7.36 5.06 1.04 7.38A20 20 0 0 0 16.62 22.96c2.32.68 4.68.04 6.66-1.46a2 2 0 0 0 .22-2.58z"/></svg>
+        WhatsApp
+      </a>
+      <a class="cpill" href="#">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+        Lagos, Nigeria
+      </a>
+    </div>
+    <a class="hero-resume-btn" href="resume.pdf" download>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+      Download Resume
+    </a>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="wrapper">
+    <div class="sec-head reveal">
+      <span class="sec-num">01</span>
+      <h2 class="sec-title">What I Do</h2>
+      <div class="sec-line"></div>
+    </div>
+    <div class="about-grid reveal">
+      <div class="about-card">
+        <div class="about-card-icon">📐</div>
+        <div class="about-card-label">Operations Side</div>
+        <div class="about-card-title">Process & Project Management</div>
+        <p>I coordinate complex tasks, build clean workflow systems, write SOPs, and make sure teams deliver on time — without the chaos. I keep projects moving and people aligned.</p>
+      </div>
+      <div class="about-card">
+        <div class="about-card-icon">🎨</div>
+        <div class="about-card-label">Creative Side</div>
+        <div class="about-card-title">Design & Community</div>
+        <p>I design logos, branding assets, NFT art, UI/UX mockups, banners, and character art. I also manage online communities — moderating, engaging, and growing audiences for crypto and web3 projects.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="wrapper">
+    <div class="sec-head reveal">
+      <span class="sec-num">02</span>
+      <h2 class="sec-title">Core Skills</h2>
+      <div class="sec-line"></div>
+    </div>
+    <div class="skills-container">
+      <div class="reveal">
+        <div class="skill-group-label">Project & Operations</div>
+        <div class="skill-chips">
+          <span class="chip pm">Project Planning & Scheduling</span>
+          <span class="chip pm">Task Management</span>
+          <span class="chip pm">Workflow & Process Improvement</span>
+          <span class="chip pm">SOP Creation</span>
+          <span class="chip pm">Risk & Time Management</span>
+          <span class="chip pm">Reporting & Documentation</span>
+          <span class="chip pm">Client Communication</span>
+        </div>
+      </div>
+      <div class="reveal">
+        <div class="skill-group-label">Design & Creative</div>
+        <div class="skill-chips">
+          <span class="chip design">Graphic Design</span>
+          <span class="chip design">Logo & Brand Identity</span>
+          <span class="chip design">Banner & Ad Design</span>
+          <span class="chip design">NFT & Character Art</span>
+          <span class="chip design">3D Visuals</span>
+          <span class="chip design">Sticker Pack Design</span>
+          <span class="chip design">UI/UX Design</span>
+          <span class="chip design">Website Design</span>
+        </div>
+      </div>
+      <div class="reveal">
+        <div class="skill-group-label">Community & Support</div>
+        <div class="skill-chips">
+          <span class="chip community">Community Management</span>
+          <span class="chip community">Community Moderation</span>
+          <span class="chip community">Social Media Moderation</span>
+          <span class="chip community">Customer Support</span>
+          <span class="chip community">Research</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="wrapper">
+    <div class="sec-head reveal">
+      <span class="sec-num">03</span>
+      <h2 class="sec-title">Experience</h2>
+      <div class="sec-line"></div>
+    </div>
+    <div>
+      <div class="exp-item reveal">
+        <div>
+          <div class="exp-period">2022 — Present</div>
+          <span class="exp-badge">Freelance</span>
+        </div>
+        <div>
+          <div class="exp-role">Project & Process Manager</div>
+          <div class="exp-org">Independent Clients · Lagos, Nigeria</div>
+          <ul class="exp-list">
+            <li>Managed multiple concurrent client projects, ensuring all deliverables were met on time and within scope.</li>
+            <li>Designed and implemented Standard Operating Procedures (SOPs) that improved team clarity and reduced errors.</li>
+            <li>Coordinated communication between clients, teams, and contractors — keeping all parties aligned at every stage.</li>
+            <li>Built progress-tracking systems that gave clients full visibility into project status in real time.</li>
+            <li>Identified bottlenecks early and resolved issues before they escalated into delays.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="exp-item reveal">
+        <div>
+          <div class="exp-period">2021 — Present</div>
+          <span class="exp-badge">Freelance</span>
+        </div>
+        <div>
+          <div class="exp-role">Graphic Designer & Creative</div>
+          <div class="exp-org">Crypto, Web3 & Brand Clients · Remote</div>
+          <ul class="exp-list">
+            <li>Designed branding assets for multiple crypto projects including logos, banners, advertisements, and GIFs.</li>
+            <li>Created NFT artwork, 3D visuals, and custom sticker packs that boosted community engagement and identity.</li>
+            <li>Designed UI/UX mockups and website interfaces for clients including mobile app designs and landing pages.</li>
+            <li>Delivered the full brand identity for Genius Interactive and website design for AfriShop.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="exp-item reveal">
+        <div>
+          <div class="exp-period">Ongoing</div>
+          <span class="exp-badge">Freelance</span>
+        </div>
+        <div>
+          <div class="exp-role">Community Manager & Moderator</div>
+          <div class="exp-org">Web3 & Online Communities · Remote</div>
+          <ul class="exp-list">
+            <li>Moderated active online communities — enforcing rules, resolving conflicts, and maintaining a positive culture.</li>
+            <li>Managed social media accounts, scheduling content and responding to audience interactions.</li>
+            <li>Supported community members through customer-facing channels, handling inquiries and escalations.</li>
+            <li>Conducted research to inform content strategies and community growth decisions.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="wrapper">
+    <div class="sec-head reveal">
+      <span class="sec-num">04</span>
+      <h2 class="sec-title">Notable Projects</h2>
+      <div class="sec-line"></div>
+    </div>
+    <div class="projects-grid">
+      <div class="proj-card reveal">
+        <span class="proj-tag">Process Optimization</span>
+        <div class="proj-title">Task Workflow Optimization</div>
+        <p class="proj-desc">Diagnosed inefficiencies in a client's daily operations and rebuilt their workflow from scratch — removing redundant steps, streamlining handoffs, and creating a cleaner task pipeline.</p>
+        <div class="proj-stat">~35%<small>faster<br/>task completion</small></div>
+      </div>
+      <div class="proj-card reveal">
+        <span class="proj-tag">Coordination</span>
+        <div class="proj-title">Multi-Stream Coordination</div>
+        <p class="proj-desc">Simultaneously managed content creation, scheduling, administration, and client updates across multiple workstreams — every deadline met, zero things dropped.</p>
+        <div class="proj-stat">100%<small>on-time<br/>delivery rate</small></div>
+      </div>
+      <div class="proj-card reveal">
+        <span class="proj-tag design">Brand Identity</span>
+        <div class="proj-title">Genius Interactive Branding</div>
+        <p class="proj-desc">Designed the complete brand identity for Genius Interactive — a tech company. Delivered the logo, visual guidelines, and brand assets ready for production use.</p>
+        <div class="proj-stat design">Full<small>brand<br/>identity</small></div>
+      </div>
+      <div class="proj-card reveal">
+        <span class="proj-tag design">UI/UX Design</span>
+        <div class="proj-title">PickmeUp App — UI/UX</div>
+        <p class="proj-desc">Designed a full mobile UI for PickmeUp, a ride-booking app. Delivered color scheme, typography system, icon set, button components, and a complete set of final screens.</p>
+        <div class="proj-stat design">9+<small>screens<br/>designed</small></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DESIGN WORK -->
+<section id="design">
+  <div class="wrapper">
+    <div class="sec-head reveal">
+      <span class="sec-num">05</span>
+      <h2 class="sec-title">Design Work</h2>
+      <div class="sec-line"></div>
+    </div>
+    <p class="design-intro reveal">
+      A selection of creative work spanning brand identity, web design, NFT character art, and UI/UX — produced for real clients across crypto, tech, and e-commerce.
+    </p>
+    <div class="design-grid">
+
+      <!-- Genius Interactive Logo -->
+      <div class="dcard reveal">
+        <div class="dcard-thumb" style="background:linear-gradient(135deg,#e8f0ff,#f5f8ff);">
+          <!-- Replace this SVG with: <img src="images/genius-logo.png" alt="Genius Interactive Logo"> -->
+          <svg viewBox="0 0 200 120" xmlns="http://www.w3.org/2000/svg">
+            <rect width="200" height="120" fill="#f0f4ff"/>
+            <text x="100" y="52" font-family="Arial Black,sans-serif" font-size="28" font-weight="900" fill="#1a3fcb" text-anchor="middle">GENIUS</text>
+            <text x="100" y="72" font-family="Arial,sans-serif" font-size="10" fill="#1a3fcb" text-anchor="middle" letter-spacing="4">· INTERACTIVE ·</text>
+            <circle cx="62" cy="44" r="14" fill="none" stroke="#1a3fcb" stroke-width="2.5"/>
+            <line x1="58" y1="40" x2="62" y2="36" stroke="#1a3fcb" stroke-width="2" stroke-linecap="round"/>
+            <line x1="62" y1="36" x2="66" y2="40" stroke="#1a3fcb" stroke-width="2" stroke-linecap="round"/>
+            <circle cx="58" cy="40" r="2" fill="#1a3fcb"/>
+            <circle cx="66" cy="40" r="2" fill="#1a3fcb"/>
+          </svg>
+          <div class="img-hint"><span class="img-hint-text">Replace with real image</span></div>
+        </div>
+        <div class="dcard-body">
+          <div class="dcard-category">Brand Identity</div>
+          <div class="dcard-name">Genius Interactive</div>
+          <div class="dcard-sub">Logo & Visual Identity</div>
+        </div>
+      </div>
+
+      <!-- AfriShop Website -->
+      <div class="dcard wide reveal">
+        <div class="dcard-thumb" style="height:180px;background:linear-gradient(135deg,#fff5e6,#fff);">
+          <!-- Replace this SVG with: <img src="images/afrishop.png" alt="AfriShop Website"> -->
+          <svg viewBox="0 0 400 180" xmlns="http://www.w3.org/2000/svg">
+            <rect width="400" height="180" fill="#f8f0ff"/>
+            <rect width="400" height="28" fill="#fff"/>
+            <text x="20" y="19" font-family="Arial Black" font-size="11" font-weight="900" fill="#e6001a">AFRI</text>
+            <text x="52" y="19" font-family="Arial Black" font-size="11" font-weight="900" fill="#222">SHOP</text>
+            <text x="140" y="19" font-family="Arial" font-size="8" fill="#555">Home</text>
+            <text x="175" y="19" font-family="Arial" font-size="8" fill="#555">Services</text>
+            <text x="215" y="19" font-family="Arial" font-size="8" fill="#555">Shop</text>
+            <text x="245" y="19" font-family="Arial" font-size="8" fill="#555">About Us</text>
+            <rect x="0" y="28" width="200" height="100" fill="#111"/>
+            <text x="10" y="68" font-family="Arial Black" font-size="12" fill="#fff" font-weight="900">Great <tspan fill="#e6001a">art</tspan> &amp;</text>
+            <text x="10" y="83" font-family="Arial Black" font-size="12" fill="#fff" font-weight="900"><tspan fill="#3399ff">inspiration</tspan></text>
+            <text x="10" y="98" font-family="Arial Black" font-size="12" fill="#fff" font-weight="900">comes from</text>
+            <text x="10" y="113" font-family="Arial Black" font-size="9" fill="#ddd">hardwork, blood, sweat &amp; tears</text>
+            <rect x="10" y="120" width="60" height="16" rx="8" fill="#e6001a"/>
+            <text x="40" y="131" font-family="Arial" font-size="8" fill="#fff" text-anchor="middle">Buy Art</text>
+            <rect x="0" y="128" width="200" height="24" fill="#1a1aff"/>
+            <text x="20" y="143" font-family="Arial Black" font-size="8" fill="#fff">45+</text>
+            <text x="55" y="143" font-family="Arial" font-size="6" fill="#adf">million copies sold</text>
+            <text x="110" y="143" font-family="Arial Black" font-size="8" fill="#fff">1000+</text>
+            <text x="150" y="143" font-family="Arial" font-size="6" fill="#adf">Artists</text>
+            <rect x="200" y="28" width="200" height="124" fill="#f2eaff"/>
+            <text x="310" y="80" font-family="Arial Black" font-size="9" fill="#222" text-anchor="middle">Why AfriShop?</text>
+            <text x="310" y="95" font-family="Arial" font-size="7" fill="#555" text-anchor="middle">Cultural art &amp; community</text>
+            <text x="310" y="107" font-family="Arial" font-size="7" fill="#555" text-anchor="middle">from across the globe</text>
+            <rect x="0" y="152" width="400" height="28" fill="#fff"/>
+            <circle cx="20" cy="166" r="8" fill="#e6001a"/>
+            <circle cx="40" cy="166" r="8" fill="#1a1aff"/>
+            <rect x="55" y="158" width="16" height="16" fill="#ff0" transform="rotate(45 63 166)"/>
+            <circle cx="85" cy="166" r="8" fill="#000"/>
+          </svg>
+          <div class="img-hint"><span class="img-hint-text">Replace with real screenshot</span></div>
+        </div>
+        <div class="dcard-body">
+          <div class="dcard-category">Website Design</div>
+          <div class="dcard-name">AfriShop E-Commerce</div>
+          <div class="dcard-sub">Full website UI design — African art platform</div>
+        </div>
+      </div>
+
+      <!-- NFT / Character Art -->
+      <div class="dcard reveal">
+        <div class="dcard-thumb" style="background:linear-gradient(135deg,#1a2a1a,#0d1f0d);">
+          <!-- Replace this SVG with: <img src="images/nft-art.png" alt="NFT Character Art"> -->
+          <svg viewBox="0 0 120 120" width="80" height="80" xmlns="http://www.w3.org/2000/svg">
+            <ellipse cx="60" cy="38" rx="18" ry="20" fill="#3ecf4a"/>
+            <rect x="42" y="55" width="36" height="35" rx="6" fill="#3ecf4a"/>
+            <rect x="44" y="78" width="14" height="28" rx="5" fill="#3ecf4a"/>
+            <rect x="62" y="78" width="14" height="28" rx="5" fill="#3ecf4a"/>
+            <rect x="25" y="54" width="18" height="30" rx="7" fill="#3ecf4a"/>
+            <rect x="77" y="54" width="18" height="30" rx="7" fill="#3ecf4a"/>
+            <rect x="42" y="76" width="36" height="14" rx="3" fill="#4a2080"/>
+            <circle cx="52" cy="36" r="3.5" fill="#1a5c1a"/>
+            <circle cx="68" cy="36" r="3.5" fill="#1a5c1a"/>
+            <circle cx="52" cy="36" r="2" fill="#7a0000"/>
+            <circle cx="68" cy="36" r="2" fill="#7a0000"/>
+            <path d="M50 46 Q60 54 70 46" stroke="#1a4a1a" stroke-width="2" fill="none" stroke-linecap="round"/>
+          </svg>
+          <div class="img-hint"><span class="img-hint-text">Replace with real NFT art</span></div>
+        </div>
+        <div class="dcard-body">
+          <div class="dcard-category">NFT / Character Art</div>
+          <div class="dcard-name">Chibi Character Series</div>
+          <div class="dcard-sub">NFT art for community engagement</div>
+        </div>
+      </div>
+
+      <!-- PickmeUp App -->
+      <div class="dcard reveal">
+        <div class="dcard-thumb" style="background:linear-gradient(135deg,#e8eeff,#d0d8ff);">
+          <!-- Replace this SVG with: <img src="images/pickmeup.png" alt="PickmeUp App UI"> -->
+          <svg viewBox="0 0 120 120" width="120" height="120" xmlns="http://www.w3.org/2000/svg">
+            <rect x="35" y="10" width="50" height="90" rx="8" fill="#1a2fcb"/>
+            <rect x="39" y="18" width="42" height="74" rx="4" fill="#fff"/>
+            <circle cx="60" cy="38" r="10" fill="#e8ecff"/>
+            <text x="60" y="42" font-family="Arial" font-size="9" fill="#1a2fcb" text-anchor="middle" font-weight="bold">P</text>
+            <text x="60" y="58" font-family="Arial" font-size="6" fill="#333" text-anchor="middle">PickmeUp</text>
+            <rect x="44" y="65" width="32" height="8" rx="4" fill="#1a2fcb"/>
+            <text x="60" y="71" font-family="Arial" font-size="5.5" fill="#fff" text-anchor="middle">Get Started</text>
+            <text x="60" y="83" font-family="Arial" font-size="5" fill="#999" text-anchor="middle">Book affordable rides</text>
+          </svg>
+          <div class="img-hint"><span class="img-hint-text">Replace with real app screens</span></div>
+        </div>
+        <div class="dcard-body">
+          <div class="dcard-category">UI/UX Design</div>
+          <div class="dcard-name">PickmeUp App</div>
+          <div class="dcard-sub">Mobile ride-booking UI/UX</div>
+        </div>
+      </div>
+
+      <!-- GIF / Animation -->
+      <div class="dcard reveal">
+        <div class="dcard-thumb" style="background:linear-gradient(135deg,#0a0a1a,#111130);">
+          <!-- Replace this SVG with: <img src="images/gifs-stickers.png" alt="Animated Stickers"> -->
+          <svg viewBox="0 0 120 100" width="120" height="100" xmlns="http://www.w3.org/2000/svg">
+            <text x="60" y="38" font-family="Arial Black" font-size="22" fill="#a855f7" text-anchor="middle">GIF</text>
+            <text x="60" y="55" font-family="Arial" font-size="8" fill="#666" text-anchor="middle">Animated Stickers</text>
+            <text x="60" y="68" font-family="Arial" font-size="8" fill="#666" text-anchor="middle">&amp; Community Art</text>
+            <text x="20" y="25" font-size="10" fill="#a855f7">✦</text>
+            <text x="90" y="20" font-size="8" fill="#6366f1">✦</text>
+            <text x="95" y="75" font-size="12" fill="#a855f7">✦</text>
+            <text x="15" y="80" font-size="7" fill="#6366f1">✦</text>
+          </svg>
+          <div class="img-hint"><span class="img-hint-text">Replace with real GIF preview</span></div>
+        </div>
+        <div class="dcard-body">
+          <div class="dcard-category">Motion / Animation</div>
+          <div class="dcard-name">Animated GIFs & Stickers</div>
+          <div class="dcard-sub">For crypto &amp; web3 communities</div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Image upload guide -->
+    <div class="design-img-note reveal">
+      <strong>📁 To add real images:</strong> Create an <code>images/</code> folder next to <code>index.html</code>, drop your design screenshots/exports in there, then replace each SVG placeholder with <code>&lt;img src="images/your-file.png" alt="..."&gt;</code> inside the <code>.dcard-thumb</code> div.
+    </div>
+
+  </div>
+</section>
+
+<!-- TOOLS -->
+<section id="tools">
+  <div class="wrapper">
+    <div class="sec-head reveal">
+      <span class="sec-num">06</span>
+      <h2 class="sec-title">Tools & Software</h2>
+      <div class="sec-line"></div>
+    </div>
+    <div class="tools-wrap reveal">
+      <span class="tool"><span class="tool-dot"></span>Trello</span>
+      <span class="tool"><span class="tool-dot"></span>Notion</span>
+      <span class="tool"><span class="tool-dot"></span>Airtable</span>
+      <span class="tool"><span class="tool-dot"></span>Slack</span>
+      <span class="tool"><span class="tool-dot"></span>Google Workspace</span>
+      <span class="tool"><span class="tool-dot"></span>Microsoft Excel</span>
+      <span class="tool"><span class="tool-dot"></span>Zoom</span>
+      <span class="tool"><span class="tool-dot" style="background:var(--accent2)"></span>Canva</span>
+      <span class="tool"><span class="tool-dot" style="background:var(--accent2)"></span>Adobe Photoshop</span>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT / FOOTER -->
+<footer id="contact">
+  <div class="wrapper">
+    <p class="footer-headline reveal">
+      Let's work<br/>
+      <span class="hi">together.</span>
+    </p>
+    <div class="cta-row reveal">
+      <a class="btn-primary" href="mailto:adnantaiye@gmail.com">Email Me</a>
+      <a class="btn-outline" href="https://wa.me/2349057359229" target="_blank">WhatsApp Me</a>
+      <a class="btn-resume" href="resume.pdf" download>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        Download Resume
+      </a>
+    </div>
+    <p class="footer-note">© 2025 Gatta Adnan Taiye · Lagos, Nigeria · Open to remote &amp; onsite roles</p>
+  </div>
+</footer>
+
+<script>
+// Scroll reveal
+const obs = new IntersectionObserver((entries) => {
+  entries.forEach((e, i) => {
+    if(e.isIntersecting){
+      setTimeout(() => e.target.classList.add('in'), i * 70);
+      obs.unobserve(e.target);
+    }
+  });
+}, {threshold: 0.08});
+document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+
+// Hamburger menu
+const hamburger = document.getElementById('hamburger');
+const mobileNav = document.getElementById('mobileNav');
+
+hamburger.addEventListener('click', () => {
+  hamburger.classList.toggle('open');
+  mobileNav.classList.toggle('open');
+});
+
+// Close mobile nav when a link is clicked
+document.querySelectorAll('.mob-link').forEach(link => {
+  link.addEventListener('click', () => {
+    hamburger.classList.remove('open');
+    mobileNav.classList.remove('open');
+  });
+});
+
+// Close mobile nav on outside click
+document.addEventListener('click', (e) => {
+  if(!hamburger.contains(e.target) && !mobileNav.contains(e.target)){
+    hamburger.classList.remove('open');
+    mobileNav.classList.remove('open');
+  }
+});
+</script>
+
+</body>
+</html>
